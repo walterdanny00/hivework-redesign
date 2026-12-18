@@ -1,6 +1,6 @@
 # Session 201 — Hivework
 
-2026-12-11. Code commits `4c57efc`, `077e7d0`, `4631568`, `08c152b`, `3d9eccc`. Described in Section 234 of `roadmap.md`.
+2026-12-11. Code commits `4c57efc`, `077e7d0`, `4631568`, `08c152b`, `3d9eccc`, `1286d5a`. Described in Section 234 of `roadmap.md`.
 
 > **Standing rule (top of `roadmap.md`).** Grep the roadmap before proposing any test; an item logged as "not built" may have shipped in a later section, so grep the feature name across the whole roadmap first; list **every** use of a flag, type or message before changing it; narrowest patch; `tsc` and `git diff --stat` before commit; deliver the **complete** `roadmap.md`, never a section-only file. The owner asked again that every session read the roadmap properly.
 
@@ -24,12 +24,12 @@ Separate Mainnet stack; no custom domain for now (free `vercel.app` address); de
 Domain step and validation key file (Mainnet key kept outside `public`, copied by the Mainnet project's build command; `ls public` and `cat vercel.json` not yet returned); wallet application submission and the wallet secret (never paste it in chat); rest of the Mainnet checklist and the slow Ecosystem Listing; Render services (one region for both; Singapore likely, unchecked); backend and signing environment variables; Mainnet Horizon address; CORS origin; `work-submissions` bucket in the new project; the 50 MB Free-plan cap against the 150 MB video limit (Section 96's test still owed); real `VITE_BACKEND_URL` and redeploy; owner's account and `is_admin` in the new database; ads section in the policy; logo, previews, demo video, KYC; entering the app on the Hackathon page before Jan 5, 2027.
 
 ## Not verified
-That `patch201f.py` (gates `/settings` behind login) was run; which Telegram wording is live; the app-wallet sentence against the payment code; whether the wallet form was submitted; Vercel Hobby terms for a commercial app; Render's regions; the new database under the real backend.
+Which Telegram wording is live; the app-wallet sentence against the payment code; whether the wallet form was submitted; Vercel Hobby terms for a commercial app; Render's regions; the new database under the real backend.
 
 ## Files touched
 Code: `LegalPage.tsx`, `Privacy.tsx`, `Terms.tsx`, `App.tsx`, `Onboarding.tsx`, `Settings.tsx`. Docs: `roadmap.md` (Section 234, complete file); `sessions/session-201.md`.
 
 ## Next session
-Start with `cd ~/Piwork && git pull && git --no-pager log --oneline -6` (HEAD should be `3d9eccc` or a docs commit after it; then `08c152b`, `4631568`, `077e7d0`, `4c57efc`), `git status --short | wc -l` (re-read; backups `.bak201a` to `.bak201f` are untracked), then `cd ~/hivework-redesign && git pull`, then `diff -rq ~/Piwork/hivework-redesign/ ~/hivework-redesign/ --exclude=.git`, then `wc -l ~/Piwork/hivework-redesign/roadmap.md` (compare with the delivered file). Read the standing rule at the top of `roadmap.md` and Section 234. Then: (1) check whether `patch201f.py` was run (`grep -n "settings" frontend/src/App.tsx`); (2) the Domain step in Pi Develop: send `ls public` and `cat vercel.json` from `~/Piwork/frontend`, paste the validation key the Portal shows (a public value), and build the key file patch; (3) the wallet application; (4) the Render services.
+Start with `cd ~/Piwork && git pull && git --no-pager log --oneline -6` (HEAD should be `7c1f43a`, the session 201 docs commit, or later; then `1286d5a`, `3d9eccc`, `08c152b`, `4631568`), `git status --short | wc -l` (re-read; backups `.bak201a` to `.bak201f` are untracked), then `cd ~/hivework-redesign && git pull`, then `diff -rq ~/Piwork/hivework-redesign/ ~/hivework-redesign/ --exclude=.git`, then `wc -l ~/Piwork/hivework-redesign/roadmap.md` (compare with the delivered file). Read the standing rule at the top of `roadmap.md` and Section 234. Then: (1) the Domain step in Pi Develop: send `ls public` and `cat vercel.json` from `~/Piwork/frontend`, paste the validation key the Portal shows (a public value), and build the key file patch; (2) the wallet application; (3) the Render services.
 
 Termux notes: start every command block with `cd ~/Piwork`; passwords only at a hidden `read -s` prompt; patch scripts live in `~` outside the repos; use `git --no-pager`.
